@@ -17,7 +17,7 @@ For a complete starter configuration:
 
 The starter template includes market-seeded ore and ingot offers. Operators may replace its items, rates, caps, and offers. Invalid configuration fails closed and does not enable trading.
 
-All four base sections are required: `[Station]`, `[Access]`, `[Caps]`, and `[Dynamic]`. Add one `[Pair:<PairId>]` section for each market pair. Section and key names are case-insensitive, but keeping the shown spelling makes configs easier to read. Unknown, duplicate, or malformed fields invalidate the configuration. A pair with a blank rate or an item definition that is not loaded is disabled without disabling other valid pairs.
+All four base sections are required: `[Station]`, `[Access]`, `[Caps]`, and `[Dynamic]`. Add one `[Pair:<PairId>]` section for each market pair. An optional `[Board]` section styles the customer display. Section and key names are case-insensitive, but keeping the shown spelling makes configs easier to read. Unknown, duplicate, or malformed fields invalidate the configuration. A pair with a blank rate or an item definition that is not loaded is disabled without disabling other valid pairs.
 
 ## `[Station]`
 
@@ -104,3 +104,24 @@ The parser also accepts these optional pair keys:
 If `DynamicOverride` is absent, the pair uses the `[Dynamic]` settings. Dynamic pair values without `DynamicOverride` invalidate the configuration.
 
 For physical capacity limits that apply in addition to configured caps, see [How Trades Work](How-Trades-Work).
+
+## `[Board]`
+
+Optional and purely cosmetic. It styles the Cali-Trade Customer display; it is never a trade term. Most operators set it from the Seller console's **Board Style** panel rather than by hand (see [Displays and Boards](Displays-and-Boards)), but every key can be edited directly. The whole section is optional, and any missing or malformed key falls back to its default without disabling trading.
+
+| Key | Default | Purpose |
+|---|---|---|
+| `Layout` | `detailed` | Named column layout: `compact`, `detailed`, `stock`, or `rates`. |
+| `Fit` | `shrink` | How a long offer list fits: `shrink`, `columns`, `paginate`, or `spread`. |
+| `Columns` | `1` | Column count for the `columns` fit. `1` to `3`. |
+| `PageSeconds` | `6` | Seconds per page for the `paginate` fit. `2` to `60`. |
+| `PageRows` | `0` | Rows per page for the `paginate` fit. `0` auto-sizes to the board. |
+| `TextScale` | `1.0` | Master font-scale multiplier. `0.5` to `1.5`. |
+| `ColorBackground` | theme | Board background color. |
+| `ColorAccent` | theme | Title and rule color. |
+| `ColorText` | theme | Primary text color. |
+| `ColorPositive` | theme | Color for an available offer row. |
+| `ColorNegative` | theme | Color for a disabled offer row. |
+| `ColorWarn` | theme | Warning and status color. |
+
+Colors accept either six-digit hex (`RRGGBB`, for example `FF8800`) or three comma-separated 0-255 values (`255,136,0`). The `spread` fit splits the offer list across every Cali-Trade Customer LCD on the grid; see [Displays and Boards](Displays-and-Boards).

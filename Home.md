@@ -20,13 +20,33 @@ Rich HUD Master renders the point-and-click customer storefront and seller panel
 
 ## Wiki index
 
+This wiki is organized by role. Start with the section that matches you.
+
+**Customers** (trading at a station)
+
 | Page | What it covers |
 |---|---|
 | [Getting Started](Getting-Started) | Dock, quote, confirm, and receive a trade |
-| [Operator Setup](Operator-Setup) | Build and tag a working station |
-| [Configuration](Configuration) | Configure access, caps, pricing, offers, and currency |
 | [How Trades Work](How-Trades-Work) | Escrow, quote binding, inventory checks, and settlement |
-| [Displays and Boards](Displays-and-Boards) | Customer, seller, and information displays |
+
+**Station Operators / Sellers** (building and running a station)
+
+| Page | What it covers |
+|---|---|
+| [Operator Setup](Operator-Setup) | Build, tag, and stock a station; add and edit offers |
+| [Configuration](Configuration) | Access, caps, pricing, offers, currency, and board style |
+| [Displays and Boards](Displays-and-Boards) | Customer, seller, and information displays; fit modes, colors, and the owner audit |
+
+**Server Operators** (running the server)
+
+| Page | What it covers |
+|---|---|
+| [Server Operators](Server-Operators) | Persistence, portability across sector transfers and hangars, and duplication safety |
+
+**Reference and help**
+
+| Page | What it covers |
+|---|---|
 | [Localization](Localization) | Supported UI languages and invariant names |
 | [FAQ](FAQ) | Answers for players, sellers, and server operators |
 | [Troubleshooting](Troubleshooting) | Diagnose setup and docking problems |

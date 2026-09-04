@@ -1,14 +1,13 @@
 **[Cali Trade Station](Home)**
 
-**Players**
+**Customers**
 
 - [Getting Started](Getting-Started)
 - [How Trades Work](How-Trades-Work)
-- [Displays and Boards](Displays-and-Boards)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
-**Station Operators**
+**Station Operators (Sellers)**
 
 - [Operator Setup](Operator-Setup)
 - [Configuration](Configuration)
@@ -16,8 +15,11 @@
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
+**Server Operators**
+
+- [Server Operators](Server-Operators)
+
 **Reference**
 
 - [Localization](Localization)
 - [Known Limitations](Known-Limitations)
-

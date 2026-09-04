@@ -2,7 +2,7 @@
 
 # FAQ
 
-## Players
+## Customers
 
 ### What counts as my docked ship?
 
@@ -42,6 +42,18 @@ Open the station terminal and read the Setup line. It reports missing or disconn
 
 Size them for the largest single trade you want to allow. Their free volume caps one delivery and one payment. Larger requests are reduced to fit.
 
+### How do I add an offer?
+
+From the Seller console (press **B** on the station block). **New Offer (pick items)** walks you through picking the pay item then the receive item and creates a disabled offer with both filled. **Add by ID** makes a blank stub, and **Browse** replaces the pay or receive item of the selected offer. Set the rate and enable a direction, then **Apply Changes**. See [Operator Setup](Operator-Setup).
+
+### Can I change the customer board's colors or layout?
+
+Yes. On the Seller console press **Board Style** for a live color picker and layout controls, including how a long offer list fits: auto-shrink, multi-column, auto-cycling pages, or spread across several LCDs. See [Displays and Boards](Displays-and-Boards).
+
+### Can I see who traded with me?
+
+Yes. As the owner, aim at a Cali-Trade Information LCD and press **B** for a detailed audit: totals, net, top customers, and a recent-trade log with times and names. It is owner-only.
+
 ### Can I restrict who trades, and is there a trade log?
 
 Yes. `[Access]` allows or denies players and factions. Completed, returned, and refunded trades are logged. See [Configuration](Configuration).
@@ -62,11 +74,11 @@ It is designed to be server-authoritative, so clients cannot move items or autho
 
 ### Can trades be duplicated or interrupted?
 
-Settlement is journaled and measured by exact inventory delta. Normal save and reload behavior is verified offline. Forced interruption at every settlement boundary is not yet validated.
+Settlement secures the customer's payment into escrow before any goods are delivered, so a player cannot hangar or transfer mid-trade to keep unpaid goods; the worst case is losing that one in-progress trade. No redeemable record travels with a moved grid, so moving or hangaring a station cannot duplicate items. Movement is measured by exact inventory delta. Normal save and reload behavior is verified offline; forced interruption at every settlement boundary is not yet validated.
 
-### What persists across restarts?
+### What persists, and what travels with a grid?
 
-Normal persistence includes the owner-authenticated active configuration, editable Custom Data draft, trade statistics, caps, claims, and in-flight settlement state.
+Station settings (offers, rates, board style, name, access, and caps) live inside the grid and travel with it through sector transfers, Quantum Hangar, and `!fixship` reserialization. Transactional state (in-flight settlement, refund claims, cap windows, trade statistics, and the audit) lives in per-sector server storage and does not travel; a station that changes sectors begins fresh statistics there. See [Server Operators](Server-Operators).
 
 ### What is the performance cost?
 
